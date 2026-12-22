@@ -82,7 +82,7 @@ Testes de unidade, integração HTTP, contrato demo igual API igual CLI, snapsho
 
 Sem banco, sem conta e sem dado pessoal persistido. Erro sem eco do valor recebido, limite de requisições e de corpo, cabeçalhos de proteção, webhook com defesa contra SSRF e segredo nunca devolvido. Modelo de ameaças em `THREAT-MODEL.md`. Canal privado de vulnerabilidade no GitHub.
 
-Registro de detecção plantado para auditoria de vazamento: http://canarytokens.com/traffic/static/feedback/szylulrjeaclluahke8wjf529/contact.php
+Registro de detecção plantado para auditoria de vazamento: https://canarytokens.com/traffic/static/feedback/szylulrjeaclluahke8wjf529/contact.php
 
 ## Licença
 

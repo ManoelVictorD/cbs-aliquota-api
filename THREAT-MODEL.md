@@ -33,4 +33,4 @@ Superfície: API HTTP local sem autenticação (consulta pública da regra), CLI
 
 Classes de falha do catálogo interno A57 a A64 e matriz A65 conferidas no nascimento: entrada, autenticação e sessão sem superfície, autorização sem superfície, segredo, dependência, CI, dado com fonte e frescor, interface e acessibilidade, cada uma com teste ou N/A por superfície inexistente registrado em `docs/AUDITORIA-NASCIMENTO.md` e `docs/ESPECIALISTAS.md`.
 
-Registro de detecção plantado para auditoria de vazamento: http://canarytokens.com/traffic/static/feedback/szylulrjeaclluahke8wjf529/contact.php
+Registro de detecção plantado para auditoria de vazamento: https://canarytokens.com/traffic/static/feedback/szylulrjeaclluahke8wjf529/contact.php

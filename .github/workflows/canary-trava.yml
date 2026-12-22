@@ -17,9 +17,9 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          padrão = re.compile(r"https://canarytokens\.[a-z]+/terms/[a-z0-9]+/[a-z]+\.js")
-          readme = padrão.findall(Path("README.md").read_text(encoding="utf-8"))
-          ameacas = padrão.findall(Path("THREAT-MODEL.md").read_text(encoding="utf-8"))
+          padrao = re.compile(r"https://canarytokens\.[a-z]+/terms/[a-z0-9]+/[a-z]+\.js")
+          readme = padrao.findall(Path("README.md").read_text(encoding="utf-8"))
+          ameacas = padrao.findall(Path("THREAT-MODEL.md").read_text(encoding="utf-8"))
           assert len(readme) == 1 and readme == ameacas, (readme, ameacas)
           print("canário plantado e idêntico no README e no THREAT-MODEL; URL não acessada")
           PY

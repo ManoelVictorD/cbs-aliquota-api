@@ -167,3 +167,16 @@ def test_performance_nucleo_e_mutacao_configurada() -> None:
     config = json.loads((RAIZ / "mutation.config.json").read_text(encoding="utf-8"))
     assert config["break"] >= 80
     assert config["mutantes"]
+
+
+def test_demo_ids_referenciados_existem_e_rotas_sem_acento() -> None:
+    import re
+
+    html = (RAIZ / "demo" / "index.html").read_text(encoding="utf-8")
+    js = (RAIZ / "demo" / "app.js").read_text(encoding="utf-8")
+    ids_html = set(re.findall(r'id="([^"]+)"', html))
+    referenciados = set(re.findall(r'\$\("([^"]+)"\)', js))
+    assert referenciados <= ids_html, referenciados - ids_html
+    assert all(identificador.isascii() for identificador in ids_html)
+    assert "/v1/alíquota" not in html and "/v1/mudanças" not in html
+    assert "/v1/aliquota" in html and "/v1/mudancas" in html

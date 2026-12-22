@@ -36,7 +36,7 @@ function consultar(entrada) {
     avisos.push("Ano de teste: destaque com alíquotas de teste e dispensa do recolhimento " +
       "da CBS e do IBS no recorte declarado.");
     avisos.push("A classe de redução informada foi aplicada de forma proporcional as " +
-      "alíquotas de teste; a classificação da operação e de quem chama.");
+      "alíquotas de teste; a classificação da operação é de quem chama.");
     if (entrada.operacao === "administracao_publica") {
       avisos.push("O redutor de 39,7% da administração pública foi fixado para 2027 " +
         "(Resolução do Senado nº 61/2026) e não foi aplicado ao teste de 2026.");
@@ -70,7 +70,7 @@ function consultar(entrada) {
     vigencia = { inicio: "2029-01-01", fim: null };
     fundamento = "Transicao do IBS de 2029 a 2033 e referência anual da CBS (LC nº 214/2025).";
     avisos.push("A partir de 2029 o IBS sobe de forma gradual e a referência da CBS e anual: " +
-      "esta versão dos dados não pública alíquota para esse periodo. Null com " +
+      "esta versão dos dados não publica alíquota para esse período. Null com " +
       "motivo, nunca projecao inventada.");
   }
   if ((entrada.regime === "simples_nacional" || entrada.regime === "mei") && data >= "2026-01-01") {
@@ -166,14 +166,14 @@ if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
   const FASES = {
     anterior_ao_teste: "Antes do teste: CBS e IBS ainda não existiam na nota.",
-    teste_2026: "Ano de teste: destaque na nota, sem cobranca no recorte declarado.",
+    teste_2026: "Ano de teste: destaque na nota, sem cobrança no recorte declarado.",
     cobranca_2027: "Cobrança valendo: CBS de verdade e IBS em 0,1%.",
     transicao_2028: "Transição de 2028: IBS conhecido, referência da CBS pendente.",
     fora_do_recorte: "Fora do recorte publicado: sem alíquota inventada.",
   };
   const CARIMBOS = {
     anterior_ao_teste: "sem destaque", teste_2026: "em teste",
-    cobranca_2027: "cobranca valendo", transicao_2028: "referência pendente",
+    cobranca_2027: "cobrança valendo", transicao_2028: "referência pendente",
     fora_do_recorte: "fora do recorte",
   };
 
@@ -212,7 +212,7 @@ if (typeof document !== "undefined") {
         ? "cronograma não conferido"
         : resultado.destaque.obrigatorio ? "sim, obrigatório" : "não, no recorte";
       $("vigencia").textContent =
-        (resultado.vigencia.inicio || "inicio aberto") + " a " +
+        (resultado.vigencia.inicio || "início aberto") + " a " +
         (resultado.vigencia.fim || "fim aberto");
       $("destaque-obs").textContent = resultado.destaque.observacao;
       $("fundamento").textContent = "Fundamento: " + resultado.fundamento;
