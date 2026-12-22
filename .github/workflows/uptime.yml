@@ -19,8 +19,8 @@ jobs:
         run: |
           corpo=$(curl -fsS --max-time 30 https://manoelvictord.github.io/cbs-aliquota-api/)
           echo "$corpo" | grep -q "qual alíquota de CBS e IBS entra na nota" || { echo "título da demo não encontrado"; exit 1; }
-          código=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://manoelvictord.github.io/cbs-aliquota-api/.well-known/security.txt)
-          test "$código" = "200" || { echo "security.txt respondeu $código"; exit 1; }
+          codigo_http=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://manoelvictord.github.io/cbs-aliquota-api/.well-known/security.txt)
+          test "$codigo_http" = "200" || { echo "security.txt respondeu $codigo_http"; exit 1; }
           echo "demo e security.txt no ar"
       - name: Abrir issue de alerta se cair
         if: failure()
