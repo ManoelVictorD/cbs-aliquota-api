@@ -22,4 +22,22 @@ Vereditos de 22/12/2026, numeração do ROSTER oficial de ESP-01 a ESP-21, amarr
 - ESP-18 Documentação e DX: PASSA. Referência: exemplo executável e matriz viva; evidência: README com exemplo, docs/MATRIZ-TESTES.md, design, produto e dicionário de dados.
 - ESP-19 Release e supply chain: PASSA. Referência: SBOM e atestação por release; evidência: .github/workflows/release.yml, actions por SHA com actions.lock, Socket e Scorecard.
 - ESP-20 Observabilidade e incidente: PASSA. Referência: uptime e runbook; evidência: uptime horário da demo, issue de alerta, security.txt publicado e docs/RUNBOOK.md.
-- ESP-21 Dados, ML e IA Aplicada: N/A. Nenhum modelo ou inferência neste produto; a resposta é regra determinística com fonte oficial.
+- ESP-21 Dados, ML e IA Aplicada: PASSA em dados. `docs/DATASET-CARD.md` com fonte, vigência e frescor reprovando no CI; nenhum modelo ou inferência, a resposta é regra determinística com fonte oficial.
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD 54e36eecd1 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/perf_budget.py` executado no CI e job qualidade verde no HEAD, p95 do nucleo medido.
+- ESP-16 Acessibilidade: PASSA. axe com tools-axe no CI, pular para a consulta, foco visivel e aria-busy.
+- ESP-17 Codigo limpo e higiene: PASSA. ruff check, ruff format --check e mypy src no CI.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job sbom verde e drill de rollback com RTO medido no CI.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/INCIDENT-RESPONSE.md` e security.txt publicado.
+- ESP-21 Dados, ML e IA Aplicada: PASSA em dados: `docs/DATASET-CARD.md` com fonte, vigencia e frescor de 30 dias reprovando no CI; sem modelo nem inferencia, regra deterministica com fonte oficial.
