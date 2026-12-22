@@ -268,7 +268,7 @@ def _fase_e_aliquotas(entrada: Entrada) -> dict[str, Any]:
             "avisos": [
                 "PIS e Cofins extintos em 01/01/2027 para o regime regular; a CBS passa "
                 "a ser cobrada e o IBS segue em 0,1% (0,05% estadual e 0,05% municipal).",
-                "Reducao de classe aplicada de forma proporcional, inclusive sobre o "
+                "Redução de classe aplicada de forma proporcional, inclusive sobre o "
                 "desconto de 0,1 ponto percentual (LC nº 214/2025, art. 347, parágrafo 1).",
             ],
         }

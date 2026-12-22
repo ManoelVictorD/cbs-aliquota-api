@@ -17,7 +17,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          padrao = re.compile(r"https://canarytokens\.[a-z]+/terms/[a-z0-9]+/[a-z]+\.js")
+          padrao = re.compile(r"https://canarytokens\.[a-z]+/(?:terms/[a-z0-9]+/[a-z]+\.js|traffic/static/[a-z]+/[a-z0-9]+/[a-z]+\.php)")
           readme = padrao.findall(Path("README.md").read_text(encoding="utf-8"))
           ameacas = padrao.findall(Path("THREAT-MODEL.md").read_text(encoding="utf-8"))
           assert len(readme) == 1 and readme == ameacas, (readme, ameacas)

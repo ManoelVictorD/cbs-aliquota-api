@@ -53,7 +53,7 @@ function consultar(entrada) {
       "para 2027, menos 0,1 ponto percentual: padrão de 10,4%).";
     avisos.push("PIS e Cofins extintos em 01/01/2027 para o regime regular; a CBS passa " +
       "a ser cobrada e o IBS segue em 0,1% (0,05% estadual e 0,05% municipal).");
-    avisos.push("Reducao de classe aplicada de forma proporcional, inclusive sobre o " +
+    avisos.push("Redução de classe aplicada de forma proporcional, inclusive sobre o " +
       "desconto de 0,1 ponto percentual (LC nº 214/2025, art. 347, parágrafo 1).");
   } else if (ano === 2028) {
     fase = "transicao_2028"; cobranca = true;
