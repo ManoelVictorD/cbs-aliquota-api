@@ -70,8 +70,8 @@ jobs:
           name: qa-visual
           path: reports/qa-visual
           if-no-files-found: ignore
-  dependências:
-    name: dependências
+  dependencias:
+    name: dependencias
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
