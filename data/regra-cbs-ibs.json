@@ -1,0 +1,62 @@
+{
+  "atualizado_em": "2026-12-22",
+  "versao_dados": "2026.12.22",
+  "natureza": "regra publicada com vigência escalonada; alíquota de referência da CBS e anual e a de 2028 não estava fixada na conferência",
+  "fonte_dor": "A CBS sai do teste em 01/01/2027 com padrão de 10,4% e IBS de 0,1%, e cerca de 72 mil empresas apresentaram destaque ausente ou parcial nos 30 dias anteriores a 15/11/2026, no recorte de quem emitiu mais de 150 DF-e (Receita Federal, CGIBS e CFC, 19/11/2026). Sistema com alíquota de teste em janeiro emite nota errada.",
+  "metodologia_resumo": "Aliquotas, vigência e destaque vem da EC nº 132/2023, da LC nº 214/2025, da Resolução do Senado nº 61/2026 e do Ato Conjunto RFB/CGIBS nº 4/2026, conferidos em 22/12/2026. A classe de redução e informada por quem chama; a API não classifica produto nem serviço. Fora do recorte publicado, a resposta e null com motivo.",
+  "regra": {
+    "nome": "CBS e IBS na transição da reforma tributária do consumo",
+    "cbs_teste_2026_percentual": 0.9,
+    "ibs_estadual_teste_2026_percentual": 0.1,
+    "ibs_municipal_teste_2026_percentual": 0.0,
+    "cbs_referencia_2027_percentual": 10.5,
+    "reducao_cbs_2027_2028_pontos": 0.1,
+    "cbs_padrao_2027_percentual": 10.4,
+    "ibs_estadual_2027_2028_percentual": 0.05,
+    "ibs_municipal_2027_2028_percentual": 0.05,
+    "redutor_administracao_publica_2027_percentual": 39.7,
+    "destaque_obrigatorio_desde": "2026-08-03",
+    "cobranca_cbs_desde": "2027-01-01",
+    "data_fonte": "2026-12-11",
+    "data_conferencia": "2026-12-22",
+    "fonte": "Resolução do Senado nº 61, de 10/12/2026, publicada em 11/12/2026; LC nº 214/2025, arts. 343, 344, 346 e 347"
+  },
+  "fontes": [
+    {
+      "id": "lc-214-2025",
+      "nome": "Lei Complementar nº 214, de 16/01/2025, e EC nº 132/2023 (ADCT, arts. 126 e 127)",
+      "assunto": "Teste em 2026 (CBS 0,9% e IBS estadual 0,1%), cobrança da CBS e extinção de PIS e Cofins em 01/01/2027, IBS de 0,1% em 2027 e 2028 e desconto de 0,1 ponto percentual na CBS nesses anos",
+      "fonte": "Planalto, LC nº 214/2025 e EC nº 132/2023, conferidas em 22/12/2026",
+      "data_fonte": "2025-01-16",
+      "data_conferencia": "2026-12-22",
+      "vigencia_desde": "2026-01-01"
+    },
+    {
+      "id": "resolução-senado-61-2026",
+      "nome": "Resolução do Senado Federal nº 61, de 10/12/2026",
+      "assunto": "Alíquota de referência da CBS de 10,5% para 2027, padrão aplicavel de 10,4% após o desconto legal, e redutor de 39,7% para operações contratadas pela administração pública direta, autarquias e fundações públicas",
+      "fonte": "Diário Oficial da União de 11/12/2026; conferência cruzada em Fecomércio MG, 14/12/2026: https://fecomerciomg.org.br/noticias/juridico-informa-reforma-tributária-senado-fixa-alíquota-de-referência-da-cbs-em-105-para-2027/",
+      "data_fonte": "2026-12-11",
+      "data_conferencia": "2026-12-22",
+      "vigencia_desde": "2027-01-01"
+    },
+    {
+      "id": "ato-conjunto-rfb-cgibs-4-2026",
+      "nome": "Ato Conjunto RFB/CGIBS n. 4, de 30/07/2026, alterado pelo n. 7, de 11/11/2026",
+      "assunto": "Cronograma de obrigatoriedade dos campos de destaque de CBS e IBS nos documentos fiscais eletrônicos; NF-e modelo 55 e NFC-e modelo 65 do regime regular desde 03/08/2026, com rejeição da Sefaz ainda so em homologação segundo a Nota Técnica 2025.002 versão 1.61, de 09/12/2026",
+      "fonte": "Receita Federal e CGIBS; conferência cruzada em Atlas Corporate, 15/12/2026: https://atlascorporate.com.br/blog/nota-fiscal-cbs-ibs-obrigatoriedade-2027",
+      "data_fonte": "2026-07-30",
+      "data_conferencia": "2026-12-22",
+      "vigencia_desde": "2026-08-03"
+    },
+    {
+      "id": "levantamento-destaque-2026-11-19",
+      "nome": "Receita Federal, CGIBS e CFC, acao de orientação sobre destaque de CBS e IBS",
+      "assunto": "Pouco mais de 25 mil contadores responsáveis por cerca de 72 mil empresas com destaque ausente ou parcial nos 30 dias anteriores a 15/11/2026, restrito a quem emitiu mais de 150 DF-e e, no parcial, índice de preenchimento abaixo de 86%; finalidade orientativa, sem conclusao de irregularidade",
+      "fonte": "Ministério da Fazenda, 19/11/2026: https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/receita-cgibs-e-cfc-vao-orientar-sobre-destaque-de-cbs-ibs-em-documentos-fiscais",
+      "data_fonte": "2026-11-19",
+      "data_conferencia": "2026-12-22",
+      "vigencia_desde": "2026-11-19"
+    }
+  ]
+}

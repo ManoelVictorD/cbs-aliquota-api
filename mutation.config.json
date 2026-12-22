@@ -1,0 +1,35 @@
+{
+  "break": 100,
+  "mutantes": [
+    {
+      "nome": "cbs-padrão-menor",
+      "arquivo": "src/cbs_aliquota_api/core/aliquota.py",
+      "de": "CBS_REFERENCIA_2027 = Decimal(\"10.5\")",
+      "para": "CBS_REFERENCIA_2027 = Decimal(\"9.5\")"
+    },
+    {
+      "nome": "desconto-zerado",
+      "arquivo": "src/cbs_aliquota_api/core/aliquota.py",
+      "de": "REDUCAO_CBS_2027_2028 = Decimal(\"0.1\")",
+      "para": "REDUCAO_CBS_2027_2028 = Decimal(\"0\")"
+    },
+    {
+      "nome": "ibs-estadual-maior",
+      "arquivo": "src/cbs_aliquota_api/core/aliquota.py",
+      "de": "IBS_ESTADUAL_2027_2028 = Decimal(\"0.05\")",
+      "para": "IBS_ESTADUAL_2027_2028 = Decimal(\"0.5\")"
+    },
+    {
+      "nome": "destaque-atrasado",
+      "arquivo": "src/cbs_aliquota_api/core/aliquota.py",
+      "de": "DESTAQUE_OBRIGATORIO_DESDE = date(2026, 8, 3)",
+      "para": "DESTAQUE_OBRIGATORIO_DESDE = date(2027, 8, 3)"
+    },
+    {
+      "nome": "redução-60-errada",
+      "arquivo": "src/cbs_aliquota_api/core/aliquota.py",
+      "de": "\"reducao_60\": Decimal(\"0.4\")",
+      "para": "\"reducao_60\": Decimal(\"0.6\")"
+    }
+  ]
+}

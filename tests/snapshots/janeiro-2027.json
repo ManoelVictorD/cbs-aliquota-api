@@ -1,0 +1,9 @@
+{
+  "fase": "cobranca_2027",
+  "aliquota_cbs_percentual": 10.4,
+  "aliquota_ibs_total_percentual": 0.1,
+  "valor_cbs_centavos": 10400,
+  "valor_ibs_centavos": 100,
+  "cobranca_cbs": true,
+  "versao_dados": "2026.12.22"
+}

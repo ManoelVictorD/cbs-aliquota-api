@@ -1,0 +1,23 @@
+{
+  "projeto": "cbs-aliquota-api",
+  "tipo_interface": "consulta-fiscal-conferência",
+  "arquetipo": "ficha-pautada-com-carimbo-de-vigência",
+  "layout": "cabeçalho-editorial-linha-do-tempo-ficha-esquerda-resposta-carimbada-direita",
+  "paleta": [
+    "#faf5ea",
+    "#fffdf6",
+    "#23202a",
+    "#9e2b25",
+    "#1e6b52",
+    "#d8cdb4"
+  ],
+  "tipografia": "serifada-sistema-título-sans-sistema-texto-mono-número",
+  "movimento": "carimbo-de-vigência-e-transição-de-estado-com-movimento-reduzido",
+  "objeto_assinatura": "carimbo-vermelho-de-vigência-sobre-ficha-pautada",
+  "anti_referencias": [
+    "dashboard-genérico",
+    "gradiente-roxo-molde-ia",
+    "cartao-branco-flutuante",
+    "talao-de-caixa-com-regua"
+  ]
+}

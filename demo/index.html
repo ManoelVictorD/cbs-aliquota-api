@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cbs-aliquota-api: qual alíquota de CBS e IBS entra na nota?</title>
+<meta name="description" content="Consulta local de alíquota de CBS e IBS, obrigação de destacar, vigência e fonte por regime, documento, operação e data. CBS padrão de 10,4% e IBS de 0,1% em 01/01/2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cbs-aliquota-api: qual alíquota de CBS e IBS entra na nota?">
+<meta property="og:description" content="Regime, documento, operação e data entram; alíquota, destaque, vigência e fonte saem. Sem inventar número fora do recorte publicado.">
+<meta property="og:url" content="https://manoelvictord.github.io/cbs-aliquota-api/">
+<meta property="og:image" content="https://manoelvictord.github.io/cbs-aliquota-api/screenshots/ficha-desktop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"cbs-aliquota-api","url":"https://manoelvictord.github.io/cbs-aliquota-api/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Consulta de alíquota de CBS e IBS, obrigação de destacar, vigência e fonte por regime, documento, operação e data.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#consulta">Pular para a consulta</a>
+<header class="cabeçalho">
+  <p class="protocolo">Ficha de conferência fiscal · dados conferidos em 22/12/2026</p>
+  <h1>A nota de janeiro<br>não usa a alíquota<br>de dezembro.</h1>
+  <p class="lede">Em <strong>01/01/2027</strong> a CBS sai do teste: padrão de <strong>10,4%</strong> na regra geral, IBS de <strong>0,1%</strong>, PIS e Cofins extintos. Sistema que continua destacando <strong>0,9%</strong> emite nota errada. Esta ficha responde pela data da emissão, com a fonte ao lado.</p>
+  <ol class="linha-tempo" aria-label="Linha do tempo da transição">
+    <li><strong>2026</strong><span>teste na nota: CBS 0,9% e IBS 0,1%</span></li>
+    <li class="agora"><strong>01/01/2027</strong><span>CBS cobrada: 10,4% e IBS 0,1%</span></li>
+    <li><strong>2028</strong><span>IBS 0,1%; referência da CBS ainda não fixada</span></li>
+    <li><strong>2029 a 2033</strong><span>IBS sobe aos poucos; sem projeção inventada</span></li>
+  </ol>
+</header>
+
+<main id="consulta" class="mesa">
+  <section class="ficha" aria-labelledby="titulo-ficha">
+    <h2 id="titulo-ficha">Dados da emissão</h2>
+    <div class="atalhos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="janeiro">Venda em janeiro de 2027</button>
+      <button type="button" data-exemplo="teste">Nota no teste de 2026</button>
+      <button type="button" data-exemplo="reduzida">Operação com redução de 60%</button>
+      <button type="button" data-exemplo="simples">Simples Nacional</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label for="regime">Regime de quem emite</label>
+      <select id="regime" name="regime">
+        <option value="lucro_real">Lucro Real (regime regular)</option>
+        <option value="lucro_presumido" selected>Lucro Presumido (regime regular)</option>
+        <option value="simples_nacional">Simples Nacional, recolhe no DAS</option>
+        <option value="simples_regime_regular">Simples com opção pelo regime regular de CBS e IBS</option>
+        <option value="mei">MEI</option>
+      </select>
+
+      <label for="documento">Documento fiscal</label>
+      <select id="documento" name="documento">
+        <option value="nfe_55" selected>NF-e, modelo 55</option>
+        <option value="nfce_65">NFC-e, modelo 65</option>
+        <option value="nfse">NFS-e</option>
+        <option value="cte_57">CT-e, modelo 57</option>
+        <option value="mdfe_58">MDF-e, modelo 58</option>
+        <option value="outro_dfe">Outro documento fiscal eletrônico</option>
+      </select>
+
+      <label for="operacao">Classe da operação</label>
+      <select id="operacao" name="operacao">
+        <option value="padrao" selected>Regra geral, sem redução</option>
+        <option value="reducao_60">Redução de 60% da alíquota</option>
+        <option value="reducao_30">Redução de 30% da alíquota</option>
+        <option value="aliquota_zero">Alíquota zero</option>
+        <option value="cesta_basica">Cesta básica nacional</option>
+        <option value="administracao_publica">Contratada pela administração pública</option>
+      </select>
+      <p class="ajuda">A classe é informada por você: esta ficha não classifica produto, serviço nem NCM.</p>
+
+      <label for="data-emissao">Data de emissão</label>
+      <input id="data-emissao" name="data-emissao" type="date" value="2027-01-15">
+
+      <label for="valor-base">Valor base da operação (R$, opcional)</label>
+      <input id="valor-base" name="valor-base" inputmode="decimal" value="1000" autocomplete="off">
+
+      <p id="erro" class="erro" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="resultado" aria-labelledby="titulo-resultado" aria-busy="true">
+    <div class="resultado-topo">
+      <h2 id="titulo-resultado">Resposta da ficha</h2>
+      <p id="carimbo" class="carimbo">conferindo</p>
+    </div>
+    <p id="carregando" class="carregando" role="status">Carregando a ficha e conferindo a venda de janeiro de 2027.</p>
+    <p id="fase" class="fase"></p>
+    <dl class="linhas">
+      <div><dt>CBS</dt><dd><strong id="cbs">-</strong><span id="valor-cbs"></span></dd></div>
+      <div><dt>IBS estadual</dt><dd><strong id="ibs-estadual">-</strong></dd></div>
+      <div><dt>IBS municipal</dt><dd><strong id="ibs-municipal">-</strong></dd></div>
+      <div><dt>IBS total</dt><dd><strong id="ibs-total">-</strong><span id="valor-ibs"></span></dd></div>
+      <div><dt>Destacar na nota?</dt><dd><strong id="destaque">-</strong></dd></div>
+      <div><dt>Vigência da resposta</dt><dd><strong id="vigência">-</strong></dd></div>
+    </dl>
+    <p id="destaque-obs" class="obs"></p>
+    <p id="fundamento" class="fundamento"></p>
+    <ul id="avisos" class="avisos"></ul>
+    <div class="json-caixa">
+      <h3>Mesma resposta na API</h3>
+      <pre id="json-resposta" tabindex="0"></pre>
+    </div>
+  </section>
+</main>
+
+<section class="explicacao" aria-labelledby="titulo-regra">
+  <h2 id="titulo-regra">O que muda, com data e fonte</h2>
+  <ol>
+    <li><strong>Teste em 2026:</strong> CBS de 0,9% e IBS estadual de 0,1% aparecem na nota, sem cobrança no recorte declarado (LC nº 214/2025, arts. 343 e 346).</li>
+    <li><strong>Destaque obrigatório:</strong> NF-e e NFC-e do regime regular desde 03/08/2026. A Sefaz ainda não rejeita a nota sem os campos, mas a obrigação já vale (Ato Conjunto RFB/CGIBS nº 4/2026; Nota Técnica 2025.002, versão 1.61, de 09/12/2026).</li>
+    <li><strong>Cobrança em 2027:</strong> referência da CBS de 10,5% menos 0,1 ponto percentual, padrão de 10,4%, IBS de 0,1% e PIS e Cofins extintos (Resolução do Senado nº 61/2026; LC nº 214/2025, arts. 344 e 347).</li>
+    <li><strong>Quem ficou para trás:</strong> cerca de 72 mil empresas com destaque ausente ou parcial nos 30 dias anteriores a 15/11/2026, entre quem emitiu mais de 150 documentos, numa ação de orientação da Receita, do CGIBS e do CFC anunciada em 19/11/2026.</li>
+  </ol>
+  <p class="fonte">Fontes conferidas em 22/12/2026: EC nº 132/2023, LC nº 214/2025, Resolução do Senado nº 61, de 10/12/2026, Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, alterado pelo nº 7, de 11/11/2026, e comunicado do Ministério da Fazenda de 19/11/2026. Recorte declarado: regra geral e classe de redução informada por quem chama, cronograma de destaque conferido para NF-e modelo 55 e NFC-e modelo 65 do regime regular. Fora do recorte, a resposta é nula com o motivo. Não substitui orientação fiscal.</p>
+  <p class="fonte">Para integrar: <code>POST /v1/alíquota</code>, <code>GET /v1/alíquota</code>, <code>GET /v1/regra</code>, <code>GET /v1/fontes</code>, <code>GET /v1/mudanças</code> e <code>POST /v1/webhooks</code>, com OpenAPI em <code>/docs</code> ao subir o serviço local.</p>
+</section>
+
+<footer>
+  <p>cbs-aliquota-api, software livre MIT. Feito para ERP, e-commerce e emissor de nota acertarem a virada do ano sem tabela copiada de blog.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
