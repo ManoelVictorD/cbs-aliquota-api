@@ -70,7 +70,7 @@ def test_entrega_assinada_e_falhas() -> None:
         return Resposta()
 
     resultado = entregar(assinatura, evento, resolver=lambda host: True, abrir=abrir)
-    assert resultado == {"entregue": True, "status_http": 204}
+    assert resultado == {"entregue": True, "status_http": 204, "tentativas": 1}
     assert capturado["assinatura"] == assinar("s" * 20, capturado["corpo"])
 
     bloqueado = entregar(assinatura, evento, resolver=lambda host: False, abrir=abrir)
@@ -80,7 +80,9 @@ def test_entrega_assinada_e_falhas() -> None:
         raise urllib.error.HTTPError(pedido.full_url, 500, "erro", None, None)
 
     assert (
-        entregar(assinatura, evento, resolver=lambda h: True, abrir=abrir_erro)["status_http"]
+        entregar(
+            assinatura, evento, resolver=lambda h: True, abrir=abrir_erro, dormir=lambda _: None
+        )["status_http"]
         == 500
     )
 
@@ -88,7 +90,10 @@ def test_entrega_assinada_e_falhas() -> None:
         raise urllib.error.URLError("sem rede")
 
     assert (
-        entregar(assinatura, evento, resolver=lambda h: True, abrir=abrir_rede)["entregue"] is False
+        entregar(
+            assinatura, evento, resolver=lambda h: True, abrir=abrir_rede, dormir=lambda _: None
+        )["entregue"]
+        is False
     )
 
 

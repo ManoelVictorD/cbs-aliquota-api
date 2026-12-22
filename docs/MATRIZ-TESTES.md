@@ -5,6 +5,8 @@
 | Unidade | Fases de 2025 a 2030, reduções, administração pública, Simples, documento sem cronograma, arredondamento | `pytest tests/test_aliquota.py` |
 | Integração HTTP | Rotas, ETag, cache, OpenAPI, erros sem eco, limites, webhook | `pytest tests/test_api.py` |
 | Webhook e cache | URL recusada, HMAC, entrega e falhas, TTL | `pytest tests/test_webhook_cache.py` |
+| Adversário de API | Injeção, XSS sem eco, SSRF codificado, CRLF, corpo gigante e malformado, método trocado, campo extra, limite de requisições | `pytest tests/test_adversario_api.py` |
+| Falha de rede | Injeção de falha com proxy TCP local e toxics de latência, corte e timeout; retry com limite e degradação visível | `pytest tests/test_falha_rede.py` |
 | Contrato | Demo igual API igual CLI nos casos centrais, snapshot de janeiro de 2027 | `pytest tests/test_cli_demo_dados.py` |
 | Dados | Contrato de forma e domínio, frescor com validade, configuração | `python scripts/contrato_dados.py` |
 | Mutação | Cinco mutantes da regra com quebra exigida | `python scripts/mutation_check.py` |

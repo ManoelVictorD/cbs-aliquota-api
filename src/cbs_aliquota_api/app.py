@@ -17,9 +17,10 @@ from collections import Counter, defaultdict, deque
 from typing import Any
 
 from fastapi import FastAPI, Query, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .config import Config
 from .core.aliquota import (
@@ -49,6 +50,8 @@ DESCRICAO = (
 
 
 class ConsultaEntrada(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     regime: str = Field(examples=["lucro_presumido"], description=f"Um de: {', '.join(REGIMES)}")
     documento: str = Field(examples=["nfe_55"], description=f"Um de: {', '.join(DOCUMENTOS)}")
     operacao: str = Field(examples=["padrao"], description=f"Um de: {', '.join(OPERACOES)}")
@@ -58,8 +61,17 @@ class ConsultaEntrada(BaseModel):
     )
     uf_destino: str | None = Field(default=None, examples=["MG"])
 
+    @field_validator("valor_base", mode="before")
+    @classmethod
+    def _valor_base_sem_booleano(cls, valor: object) -> object:
+        # true viraria 1.0 na coerção e passaria como R$ 1,00.
+        if isinstance(valor, bool):
+            raise ValueError("valor_base: número obrigatório")
+        return valor
+
 
 class WebhookEntrada(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     url: str = Field(examples=["https://exemplo.com.br/hooks/cbs"])
     eventos: list[str] = Field(
         examples=[["regra.atualizada"]], description=f"Valores entre: {', '.join(EVENTOS)}"
@@ -261,7 +273,8 @@ def criar_app(config: Config | None = None) -> FastAPI:
         if assinatura is None:
             return _erro(404, "nao_encontrado", "Assinatura não encontrada.")
         evento = montar_evento("regra.teste")
-        resultado = entregar(assinatura, evento)
+        # Entrega é rede síncrona com retry limitado: fora do event loop.
+        resultado = await run_in_threadpool(entregar, assinatura, evento)
         return JSONResponse(content={"evento": evento["tipo"], **resultado})
 
     @app.post("/v1/webhooks/{assinatura_id}/disparar-mudancas", tags=["webhook"])
@@ -272,7 +285,8 @@ def criar_app(config: Config | None = None) -> FastAPI:
         if assinatura is None:
             return _erro(404, "nao_encontrado", "Assinatura não encontrada.")
         evento = montar_evento("regra.atualizada", desde)
-        resultado = entregar(assinatura, evento)
+        # Entrega é rede síncrona com retry limitado: fora do event loop.
+        resultado = await run_in_threadpool(entregar, assinatura, evento)
         return JSONResponse(content={"evento": evento["tipo"], **resultado})
 
     @app.get("/v1/auditoria/resumo", tags=["operacao"])

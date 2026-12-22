@@ -13,7 +13,9 @@ import hashlib
 import hmac
 import ipaddress
 import json
+import re
 import socket
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -26,11 +28,21 @@ from .aliquota import VERSAO_DADOS, ErroDeEntrada, mudancas_desde
 
 EVENTOS = ("regra.atualizada", "regra.teste")
 MAX_ASSINATURAS = 50
+# Entrega com retry limitado: no máximo 3 tentativas, só para falha
+# transitória (rede, tempo esgotado ou HTTP 5xx), com espera crescente
+# entre tentativas. Erro 4xx não repete. O resultado declara quantas
+# tentativas houve e o motivo da degradação, nunca falha em silêncio.
+TENTATIVAS_MAXIMAS = 3
+ESPERA_BASE_SEGUNDOS = 0.5
+TIMEOUT_ENTREGA_SEGUNDOS = 10.0
+_HOST_NUMERICO = re.compile(r"^(0x[0-9a-f]+|[0-9]+)(\.(0x[0-9a-f]+|[0-9]+))*$")
 
 
 def validar_url_webhook(url: object) -> str:
     if not isinstance(url, str) or len(url) > 500:
         raise ErroDeEntrada("url: URL https obrigatória, com no máximo 500 caracteres")
+    if any(ord(caractere) <= 0x20 or ord(caractere) == 0x7F for caractere in url.strip()):
+        raise ErroDeEntrada("url: espaço ou caractere de controle não aceito")
     partes = urlparse(url.strip())
     if partes.scheme != "https" or not partes.hostname:
         raise ErroDeEntrada("url: somente https com host")
@@ -41,12 +53,18 @@ def validar_url_webhook(url: object) -> str:
     host = partes.hostname.lower()
     if host in ("localhost",) or host.endswith((".local", ".internal", ".lan")):
         raise ErroDeEntrada("url: host local não aceito")
+    if "%" in host or "_" in host:
+        raise ErroDeEntrada("url: host com caractere não aceito")
     try:
         ip = ipaddress.ip_address(host)
     except ValueError:
         ip = None
     if ip is not None and not ip.is_global:
         raise ErroDeEntrada("url: endereço IP não público não aceito")
+    if ip is None and _HOST_NUMERICO.match(host):
+        # 2130706433, 0x7f000001 e 0177.0.0.1 são 127.0.0.1 disfarçado:
+        # host só numérico que não é IP literal válido não entra.
+        raise ErroDeEntrada("url: host numérico codificado não aceito")
     return url.strip()
 
 
@@ -137,24 +155,54 @@ def entregar(
     *,
     resolver: Callable[[str], bool] = _host_resolve_para_publico,
     abrir: Callable[..., Any] | None = None,
+    tentativas_maximas: int = TENTATIVAS_MAXIMAS,
+    timeout_segundos: float = TIMEOUT_ENTREGA_SEGUNDOS,
+    dormir: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    """Entrega um evento assinado; erro de rede vira resultado, não exceção."""
+    """Entrega um evento assinado; erro de rede vira resultado, não exceção.
+
+    Falha transitória (rede, tempo esgotado ou HTTP 5xx) repete até o
+    limite de tentativas, com espera crescente. O resultado sempre
+    declara ``tentativas`` e, na falha, o ``motivo`` da degradação:
+    quem chama enxerga a falha de rede em vez de silêncio.
+    """
     host = urlparse(assinatura.url).hostname or ""
     if not resolver(host):
-        return {"entregue": False, "motivo": "host não resolve para endereço público"}
+        return {
+            "entregue": False,
+            "tentativas": 0,
+            "motivo": "host não resolve para endereço público",
+        }
     corpo = json.dumps(evento, ensure_ascii=False, sort_keys=True).encode("utf-8")
-    pedido = urllib.request.Request(  # noqa: S310, URL https validada anti-SSRF
-        assinatura.url, data=corpo, method="POST"
-    )
-    pedido.add_header("Content-Type", "application/json")
-    pedido.add_header("X-Cbs-Evento", str(evento["tipo"]))
-    pedido.add_header("X-Cbs-Assinatura", assinar(assinatura.segredo, corpo))
     abridor = abrir or urllib.request.build_opener(_SemRedirect()).open
-    try:
-        with abridor(pedido, timeout=10) as resposta:
-            status = int(resposta.status)
-    except urllib.error.HTTPError as erro:
-        return {"entregue": False, "status_http": erro.code, "motivo": "destino respondeu erro"}
-    except (urllib.error.URLError, TimeoutError, OSError):
-        return {"entregue": False, "motivo": "falha de rede ou tempo esgotado"}
-    return {"entregue": 200 <= status < 300, "status_http": status}
+    limite = max(1, min(tentativas_maximas, TENTATIVAS_MAXIMAS))
+    ultimo: dict[str, Any] = {"entregue": False, "motivo": "falha de rede ou tempo esgotado"}
+    for tentativa in range(1, limite + 1):
+        pedido = urllib.request.Request(  # noqa: S310, URL https validada anti-SSRF
+            assinatura.url, data=corpo, method="POST"
+        )
+        pedido.add_header("Content-Type", "application/json")
+        pedido.add_header("X-Cbs-Evento", str(evento["tipo"]))
+        pedido.add_header("X-Cbs-Assinatura", assinar(assinatura.segredo, corpo))
+        try:
+            with abridor(pedido, timeout=timeout_segundos) as resposta:
+                status = int(resposta.status)
+        except urllib.error.HTTPError as erro:
+            ultimo = {
+                "entregue": False,
+                "status_http": erro.code,
+                "motivo": "destino respondeu erro",
+            }
+            if erro.code < 500:
+                return {**ultimo, "tentativas": tentativa}
+        except (urllib.error.URLError, TimeoutError, OSError):
+            ultimo = {"entregue": False, "motivo": "falha de rede ou tempo esgotado"}
+        else:
+            return {
+                "entregue": 200 <= status < 300,
+                "status_http": status,
+                "tentativas": tentativa,
+            }
+        if tentativa < limite:
+            dormir(ESPERA_BASE_SEGUNDOS * tentativa)
+    return {**ultimo, "tentativas": limite}

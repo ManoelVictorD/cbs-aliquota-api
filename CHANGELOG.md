@@ -1,5 +1,16 @@
 # Histórico de mudanças
 
+## 1.0.1, 22/12/2026
+
+- Correção da auditoria recorrente: entrega do webhook com retry
+  limitado a 3 tentativas só para falha transitória, espera crescente
+  e degradação visível no resultado, provada por injeção de falha de
+  rede com proxy TCP local e toxics de latência, corte e timeout;
+  SSRF codificado em decimal, hex e octal, CRLF e host com sublinhado
+  ou percentual recusados já no registro; campo extra proibido e
+  booleano recusado como valor na API; disparo do webhook fora do
+  event loop; suíte adversária da API com 97 testes no total.
+
 ## 1.0.0, 22/12/2026
 
 - Nascimento do projeto: núcleo de alíquota de CBS e IBS por regime,

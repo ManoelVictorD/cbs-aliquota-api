@@ -81,7 +81,7 @@ def test_limite_de_assinaturas_e_status_de_erro() -> None:
         resolver=lambda host: True,
         abrir=lambda pedido, timeout: Resposta(),
     )
-    assert resultado == {"entregue": False, "status_http": 500}
+    assert resultado == {"entregue": False, "status_http": 500, "tentativas": 1}
 
 
 def test_dados_invalidos_por_ramo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
