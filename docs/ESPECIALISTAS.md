@@ -55,3 +55,21 @@ Base conferida ao vivo no HEAD remoto `1471e857e857b8a8c158919276975f43f16321cc`
 | ESP-05 | Back-end/API | PASSA | PASSA verificado: OpenAPI gerado pelo FastAPI e publicado, teste de contrato em tests/test_api.py, ETag forte e Cache-Control nas respostas da regra, X-Request-Id propagado, /health, erro sem eco e limite de requisicoes. Concorrencia otimista com If-Match: N/A justificado, nao ha escrita de atualizacao ou exclusao em recurso enderecavel; webhook se cria e se dispara, sem edicao concorrente do mesmo recurso. Deteccao de mudanca incompativel do contrato: o contrato e o OpenAPI gerado do codigo com teste que o publica; mudanca que quebra cliente exige nova versao maior de rota, regra registrada aqui, sem ferramenta oasdiff instalada nesta passada. |
 | ESP-06 | Dados/BI | PASSA | dicionario com grao, camada semantica de definicao unica e decisao de variacao lenta tipo 2 em docs/DICIONARIO-DE-DADOS.md |
 | ESP-07 | Mobile/PWA | PASSA | manifest completo ou N/A explicito de instalavel e share_target, armazenamento persistente e sincronizacao periodica decididos em docs/MOBILE.md |
+
+## Passada ESP-08 a ESP-14 de 2026-12-23 (13:30, frente lote)
+
+Conferencia sobre o HEAD remoto `14542b893ca82ba0af9fb0f4cfade1dbaef6e149` lido ao vivo antes de
+editar, com snapshot local identico e diff vazio. Catalogo de boas
+praticas, secoes ESP-08 a ESP-14, cruzado pratica a pratica contra a
+superficie real: API FastAPI local e demonstracao estatica, sem coleta. Veredito sem prova nao conta; N/A so
+por superficie inexistente, com o motivo na linha.
+
+| Codigo | Catalogo para decisao | Veredito e evidencia |
+|---|---|---|
+| ESP-08 Desktop | Electron endurecido e particao de sessao por contexto (inserido em 2026-12-22, documentacao do Electron, session e clearStorageData) | N/A justificado: sem aplicativo desktop empacotado, superficie inexistente |
+| ESP-09 IoT/embarcados | Validacao de todo dado de entrada do dispositivo por tamanho, estrutura e conteudo (inserido em 2026-12-22, ETSI EN 303 645, provisao 5.13) | N/A justificado: sem firmware, sensor ou hardware proprio, superficie inexistente |
+| ESP-10 Cloud/DevOps/SRE | SLO com orcamento de erro, rollback exercitado e postmortem sem culpa (inserido em 2026-12-22, Google SRE Book, capitulo 15) | PASSA: `docs/SLO.md`, `docs/ROLLBACK.md` e `docs/RUNBOOK.md` conferidos, com postmortem sem culpa registrado onde faltava nesta passada |
+| ESP-11 Seguranca ofensiva | Engano de cache web e confusao de caminho pelo caminho real (inserido em 2026-12-22, OWASP Cheat Sheet Series, Web Cache Security) | PASSA aplicado nesta passada: teste de engano de cache e confusao de caminho em `tests/test_api.py` prova que `/v1/aliquota.css` e `/v1/webhooks.css` respondem 404 com Cache-Control no-store e que a consulta com valor responde no-store; cache publico fica so na regra publica com ETag |
+| ESP-12 Seguranca defensiva/AppSec | DAST ZAP com fail_action e instalacao Python com verificacao de hash onde houver requirements (inserido em 2026-12-22, documentacao oficial do pip, Secure installs) | PASSA: PASSA aplicado nesta passada: `requirements.txt` e `requirements-dev.txt` regenerados com todas as transitivas fixadas e hashes sha256 do PyPI, instalacao no CI com --require-hashes; ZAP com fail_action true conferido |
+| ESP-13 Privacidade/LGPD/governanca de IA Aplicada | Plano de comunicacao de incidente com dado pessoal (inserido em 2026-12-22, LGPD artigo 48 e Resolucao CD/ANPD 15/2024) | PASSA aplicado nesta passada em `docs/INCIDENT-RESPONSE.md`: avaliacao de risco, comunicacao em ate tres dias uteis quando o criterio legal se aplicar e registro de todo incidente por no minimo cinco anos; `PRIVACY.md` conferido |
+| ESP-14 QA todas as camadas | Teste de confirmacao e de regressao apos correcao de defeito (inserido em 2026-12-22, ISTQB CTFL v4.0, secao 2.2.3) | PASSA aplicado nesta passada em `docs/MATRIZ-TESTES.md`, com conferencia de zero GAP aberto real na matriz |

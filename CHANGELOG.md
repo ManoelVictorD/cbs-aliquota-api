@@ -1,6 +1,7 @@
 # Histórico de mudanças
 
 ## Nao lancado (2026-12-23)
+- passada ESP-08 a ESP-14 de 2026-12-23: matriz zerada em docs/ESPECIALISTAS.md, postmortem sem culpa, plano de comunicacao de incidente com dado pessoal e confirmacao com regressao apos correcao registrados, com correcao executavel onde a superficie existe.
 
 - passada ESP-01 a ESP-07: OST, Kano hipotese, CD3, contextos, jornada, percurso cognitivo, camadas CSS na demo, dados e mobile decididos.
 

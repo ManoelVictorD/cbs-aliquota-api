@@ -103,3 +103,16 @@ def test_webhook_registro_sem_segredo_e_erro() -> None:
         json={"url": "http://127.0.0.1/hook", "eventos": ["regra.teste"], "segredo": "x" * 20},
     )
     assert recusado.status_code == 422
+
+
+def test_engano_de_cache_e_confusao_de_caminho() -> None:
+    """ESP-11: sufixo estatico em rota com valor nunca vira cache publico."""
+    api = cliente()
+    consulta = api.post("/v1/aliquota", json=CORPO)
+    assert consulta.headers["cache-control"] == "no-store"
+    for caminho in ("/v1/aliquota.css", "/v1/webhooks.css", "/v1/aliquota/extra.css"):
+        resposta = api.get(caminho)
+        assert resposta.status_code == 404, caminho
+        assert resposta.headers["cache-control"] == "no-store", caminho
+    # Cache publico fica so na regra publica, sem valor de consulta.
+    assert "public" in api.get("/v1/regra").headers["cache-control"]

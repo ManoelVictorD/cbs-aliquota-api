@@ -26,7 +26,7 @@ jobs:
       - name: Lint de design (A160, tokens)
         run: node scripts/design-lint.mjs
       - name: Instalar dependências
-        run: pip install -r requirements-dev.txt && pip install -e .
+        run: pip install --require-hashes -r requirements-dev.txt && pip install -e .
       - name: Lint e formatação
         run: ruff check . && ruff format --check src tests scripts fuzz
       - name: Tipos
@@ -58,7 +58,7 @@ jobs:
           node-version: "24.24.0"
       - name: Instalar dependências
         run: |
-          pip install -r requirements-dev.txt
+          pip install --require-hashes -r requirements-dev.txt
           npm ci --prefix tools-axe
           python -m playwright install --with-deps chromium
       - name: QA visual, axe e console
