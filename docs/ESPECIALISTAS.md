@@ -41,3 +41,17 @@ cada linha cita o arquivo ou job conferido.
 - ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job sbom verde e drill de rollback com RTO medido no CI.
 - ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/INCIDENT-RESPONSE.md` e security.txt publicado.
 - ESP-21 Dados, ML e IA Aplicada: PASSA em dados: `docs/DATASET-CARD.md` com fonte, vigencia e frescor de 30 dias reprovando no CI; sem modelo nem inferencia, regra deterministica com fonte oficial.
+
+## Passada ESP-01 a ESP-07 de 2026-12-23
+
+Base conferida ao vivo no HEAD remoto `1471e857e857b8a8c158919276975f43f16321cc` antes desta passada, snapshot local identico ao remoto pelo dry-run do api_push.py. Vereditos abaixo valem para a arvore resultante desta passada; o SHA final esta no relatorio da passada no goal do programa.
+
+| Codigo | Disciplina | Veredito | Evidencia |
+|---|---|---|---|
+| ESP-01 | Produto/requisitos | PASSA | JTBD, North Star, guarda, OST com tres solucoes e teste de suposicao, Kano como hipotese sem amostra e CD3 sem numero inventado em docs/PRODUTO.md |
+| ESP-02 | Arquitetura de software | PASSA | mapa de contextos, topologia de times e N/A justificados de CQRS, toggles e saga em docs/architecture.md, ADR existente conferido onde ha |
+| ESP-03 | UX/UI/design system | PASSA | identidade propria e referencias em docs/DESIGN.md, mapa de jornada, percurso cognitivo com quatro perguntas e divulgacao progressiva registrados |
+| ESP-04 | Front-end | PASSA | schema.org, Open Graph, sitemap e robots conferidos na pagina servida, console sem log no HTML, camadas de cascata CSS aplicadas na folha de entrada |
+| ESP-05 | Back-end/API | PASSA | PASSA verificado: OpenAPI gerado pelo FastAPI e publicado, teste de contrato em tests/test_api.py, ETag forte e Cache-Control nas respostas da regra, X-Request-Id propagado, /health, erro sem eco e limite de requisicoes. Concorrencia otimista com If-Match: N/A justificado, nao ha escrita de atualizacao ou exclusao em recurso enderecavel; webhook se cria e se dispara, sem edicao concorrente do mesmo recurso. Deteccao de mudanca incompativel do contrato: o contrato e o OpenAPI gerado do codigo com teste que o publica; mudanca que quebra cliente exige nova versao maior de rota, regra registrada aqui, sem ferramenta oasdiff instalada nesta passada. |
+| ESP-06 | Dados/BI | PASSA | dicionario com grao, camada semantica de definicao unica e decisao de variacao lenta tipo 2 em docs/DICIONARIO-DE-DADOS.md |
+| ESP-07 | Mobile/PWA | PASSA | manifest completo ou N/A explicito de instalavel e share_target, armazenamento persistente e sincronizacao periodica decididos em docs/MOBILE.md |

@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## Nao lancado (2026-12-23)
+
+- passada ESP-01 a ESP-07: OST, Kano hipotese, CD3, contextos, jornada, percurso cognitivo, camadas CSS na demo, dados e mobile decididos.
+
 ## 1.0.1, 22/12/2026
 
 - Correção da auditoria recorrente: entrega do webhook com retry

@@ -16,3 +16,9 @@
 | `fundamento` | texto | Norma que sustenta a resposta |
 | `versao_dados` | texto | Versão dos dados no formato AAAA.MM.DD |
 | `frescor.valido_ate` | data ISO | Data até a qual a conferência dos dados vale |
+
+## Passada ESP-01 a ESP-07 de 2026-12-23, dados (ESP-06)
+
+Grao declarado: uma linha por regra de regime, documento e operacao com vigencia de inicio e fim. Camada semantica: aliquota, destaque obrigatorio e recorte tem definicao unica neste dicionario; API, CLI e demo leem a mesma definicao, sem recalculo local divergente, com contrato testado entre as tres. Variacao lenta tipo 2 aplicada ao desenho dos dados versionados: regra nova nao apaga a anterior, cada versao carrega vigencia de inicio e fim e a consulta por data liga o fato a versao da data do fato; chave substituta e indicador de linha atual sao N/A sem armazem dimensional, a vigencia datada cumpre o papel aqui.
+
+Contrato de dados: campo novo ou renomeado atualiza este dicionario e o teste de contrato na mesma passada; divergencia entre dado e definicao reprova no CI onde ha suite de contrato.

@@ -1,3 +1,5 @@
+@layer app;
+@layer app {
 /* Identidade: ficha de conferência fiscal em papel pautado, tinta
    grafite, carimbo vermelho e selo verde. Tokens versionados aqui;
    decisões e referências em docs/DESIGN.md. */
@@ -146,3 +148,4 @@ footer {
 }
 
 .ficha > *, .resultado, .painel { min-width: 0; }
+}
