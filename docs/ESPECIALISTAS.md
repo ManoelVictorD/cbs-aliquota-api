@@ -105,3 +105,12 @@ no goal do programa.
   prova; a proveniência existente é a atestação do GitHub.
 - ESP-20 Observabilidade e incidente: PASSA: `docs/RUNBOOK.md` específico, `docs/SLO.md`, workflow de uptime e plano de incidente conferidos. Profiling contínuo da fila A167 é N/A por superfície inexistente: sem serviço de longa duração operado continuamente.
 - ESP-21 Dados, ML e IA Aplicada: PASSA em dados: `docs/DATASET-CARD.md` e frescor da regra conferidos; sem modelo treinado, regra determinística declarada. Divisão treino e teste da fila A167 é N/A por superfície inexistente.
+
+## ESP-20, runbook no detector endurecido (2026-12-23)
+
+Veredito: aprovado após correção. O `docs/RUNBOOK.md` foi completado
+na passada especialistas ESP-15 a ESP-21 de 2026-12-23 com os cinco
+temas de operação, subida, saúde, diagnóstico, rollback e escalação,
+com comandos e caminhos reais desta stack, preservando o conteúdo
+válido anterior. Verificação local pela função `runbook_operacao_ok`
+do detector endurecido antes do push, sem tema faltante.
