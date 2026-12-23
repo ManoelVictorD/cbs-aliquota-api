@@ -141,7 +141,7 @@ function paraCentavos(texto, campo) {
   }
   const centavos = Math.round(Number(limpo) * 100);
   if (centavos <= 0 || centavos > 99999999999) {
-    throw new Error(campo + ": valor fora do intervalo suportado.");
+    throw new Error(campo + ": valor fora do intervalo suportado, de R$ 0,01 a R$ 999.999.999,99; confira se não sobrou um zero a mais.");
   }
   return centavos;
 }
@@ -179,7 +179,7 @@ if (typeof document !== "undefined") {
 
   function lerEntrada() {
     const data = $("data-emissao").value;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) throw new Error("Data de emissão: informe a data.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) throw new Error("Data de emissão: informe a data no formato dia, mês e ano, por exemplo 15/01/2027.");
     const bruto = $("valor-base").value.trim();
     return {
       regime: $("regime").value, documento: $("documento").value,

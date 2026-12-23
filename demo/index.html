@@ -72,10 +72,10 @@
       <p class="ajuda">A classe é informada por você: esta ficha não classifica produto, serviço nem NCM.</p>
 
       <label for="data-emissao">Data de emissão</label>
-      <input id="data-emissao" name="data-emissao" type="date" value="2027-01-15">
+      <input id="data-emissao" name="data-emissao" type="date" value="2027-01-15" aria-describedby="erro">
 
       <label for="valor-base">Valor base da operação (R$, opcional)</label>
-      <input id="valor-base" name="valor-base" inputmode="decimal" value="1000" autocomplete="off">
+      <input id="valor-base" name="valor-base" inputmode="decimal" value="1000" autocomplete="off" aria-describedby="erro">
 
       <p id="erro" class="erro" role="alert" hidden></p>
     </form>

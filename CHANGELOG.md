@@ -1,6 +1,7 @@
 # Histórico de mudanças
 
 ## Nao lancado (2026-12-23)
+- passada ESP-15 a ESP-21 de 2026-12-23 (16:30, frente lote): matriz re-verificada em docs/ESPECIALISTAS.md, sugestão de correção WCAG 3.3.3 aplicada onde havia formulário real.
 - passada ESP-08 a ESP-14 de 2026-12-23: matriz zerada em docs/ESPECIALISTAS.md, postmortem sem culpa, plano de comunicacao de incidente com dado pessoal e confirmacao com regressao apos correcao registrados, com correcao executavel onde a superficie existe.
 
 - passada ESP-01 a ESP-07: OST, Kano hipotese, CD3, contextos, jornada, percurso cognitivo, camadas CSS na demo, dados e mobile decididos.

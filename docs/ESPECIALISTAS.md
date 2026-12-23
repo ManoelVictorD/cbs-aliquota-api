@@ -73,3 +73,35 @@ por superficie inexistente, com o motivo na linha.
 | ESP-12 Seguranca defensiva/AppSec | DAST ZAP com fail_action e instalacao Python com verificacao de hash onde houver requirements (inserido em 2026-12-22, documentacao oficial do pip, Secure installs) | PASSA: PASSA aplicado nesta passada: `requirements.txt` e `requirements-dev.txt` regenerados com todas as transitivas fixadas e hashes sha256 do PyPI, instalacao no CI com --require-hashes; ZAP com fail_action true conferido |
 | ESP-13 Privacidade/LGPD/governanca de IA Aplicada | Plano de comunicacao de incidente com dado pessoal (inserido em 2026-12-22, LGPD artigo 48 e Resolucao CD/ANPD 15/2024) | PASSA aplicado nesta passada em `docs/INCIDENT-RESPONSE.md`: avaliacao de risco, comunicacao em ate tres dias uteis quando o criterio legal se aplicar e registro de todo incidente por no minimo cinco anos; `PRIVACY.md` conferido |
 | ESP-14 QA todas as camadas | Teste de confirmacao e de regressao apos correcao de defeito (inserido em 2026-12-22, ISTQB CTFL v4.0, secao 2.2.3) | PASSA aplicado nesta passada em `docs/MATRIZ-TESTES.md`, com conferencia de zero GAP aberto real na matriz |
+
+## Passada ESP-15 a ESP-21 de 2026-12-23 (16:30, frente lote)
+
+Base conferida ao vivo no HEAD remoto `07e5eff8cd026c19362b4203b95b4347d205ec12` antes desta passada,
+snapshot local idêntico ao remoto pelo dry-run do api_push.py e
+check-runs do HEAD lidos pela API. Vereditos valem para a árvore
+resultante desta passada; o SHA final está no relatório da passada
+no goal do programa.
+
+- ESP-15 Performance: PASSA: orçamento de performance executável no
+  CI e `lighthouserc.json` conferidos. Dicas antecipadas 103 Early
+  Hints da fila A167 são N/A por superfície inexistente: sem
+  servidor HTTP/2 próprio com espera e recurso crítico previsível
+  sob controle deste repositório, a demonstração é estática e o
+  serviço, quando existe, é local.
+- ESP-16 Acessibilidade: CORRIGIDO nesta passada (fila A167, WCAG 3.3.3): a demonstração sugeria correção no valor base, mas não na data nem no intervalo; mensagens completadas com exemplo e faixa em `demo/app.js` e campos ligados ao alerta por aria-describedby em `demo/index.html`. Axe segue no CI.
+- ESP-17 Código limpo e higiene: PASSA: lint e tipos reais no CI
+  conferidos. Relatório de superfície pública da fila A167 é N/A
+  por superfície inexistente: sem biblioteca ou pacote TypeScript
+  publicado para consumidores externos.
+- ESP-18 Documentação e DX: PASSA: README com uso executável,
+  SECURITY, CHANGELOG, CONTRIBUTING e `llms.txt` conferidos, com
+  todos os links do `llms.txt` resolvendo para arquivo existente.
+  Lint de prosa Vale da fila A167 segue na fila de aplicação da
+  frota, sem `.vale.ini` ainda neste repositório, registrado sem
+  declarar aplicação que não existe.
+- ESP-19 Release e supply chain: PASSA: `.github/workflows/release.yml`
+  com SBOM SPDX e atestação conferidos. Nível SLSA Build L3 da fila
+  A167 não é declarado neste repositório, então não há nível sem
+  prova; a proveniência existente é a atestação do GitHub.
+- ESP-20 Observabilidade e incidente: PASSA: `docs/RUNBOOK.md` específico, `docs/SLO.md`, workflow de uptime e plano de incidente conferidos. Profiling contínuo da fila A167 é N/A por superfície inexistente: sem serviço de longa duração operado continuamente.
+- ESP-21 Dados, ML e IA Aplicada: PASSA em dados: `docs/DATASET-CARD.md` e frescor da regra conferidos; sem modelo treinado, regra determinística declarada. Divisão treino e teste da fila A167 é N/A por superfície inexistente.
