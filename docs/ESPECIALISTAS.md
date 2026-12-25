@@ -114,3 +114,40 @@ temas de operação, subida, saúde, diagnóstico, rollback e escalação,
 com comandos e caminhos reais desta stack, preservando o conteúdo
 válido anterior. Verificação local pela função `runbook_operacao_ok`
 do detector endurecido antes do push, sem tema faltante.
+
+## ESP-08 a ESP-14, passada de 2026-12-25 (baseline A175)
+
+HEAD base conferido local e remoto antes da aplicacao: `3430c759a51b1cdce360da88d08181c79559ea5b`.
+Veredito por disciplina, com referencia, decisao e evidencia. N/A so por
+superficie inexistente nomeada, nunca por improbabilidade.
+
+- **ESP-08 Abertura externa validada: N/A.** Sem aplicativo desktop e sem
+  Electron neste repositorio, nao ha `shell.openExternal` nem abertura de
+  destino externo pelo sistema operacional para validar. Referencia da
+  pratica: documentacao de seguranca do Electron.
+- **ESP-09 Divulgacao de vulnerabilidade IoT: N/A.** sem firmware e sem aparelho IoT: API e CLI.
+- **ESP-10 Comando de incidente: PASSA.** Secao de comando de incidente
+  com comandante, operacoes e comunicacao nomeados e documento vivo do
+  estado acrescentada a `docs/INCIDENT-RESPONSE.md`, especifica do cenario deste projeto.
+  Referencia: Google SRE Workbook.
+- **ESP-11 Injecao no cabecalho Host: PASSA.** API propria com cache publico da regra e respostas absolutas possiveis; teste novo de injecao no cabecalho Host em `tests/test_host_esp11.py` prova que Host forjado nao e refletido nem muda a resposta.
+  Referencia: OWASP WSTG-INPV-17.
+- **ESP-12 Configuracao segura por padrao: PASSA.** Linha de base por
+  ajuste conferida contra o codigo nesta data, na tabela abaixo.
+  Referencia: NIST SSDF PW.9.
+- **ESP-13 Direitos do titular sem custo: PASSA.** Secao de direitos do
+  artigo 18 da LGPD com canal nomeado, sem custo e registro acrescentada
+  a `PRIVACY.md`, especifica do dado deste projeto.
+- **ESP-14 Tabela de decisao: PASSA.** Teste executavel novo em
+  `tests/test_tabela_decisao_esp14.py` exercendo as colunas viaveis da regra central: destaque de CBS e IBS por regime e data de emissao (`consultar`).
+  Cobertura medida pelas colunas da tabela declarada no proprio teste,
+  sem coluna viavel de fora. Referencia: ISTQB, tecnica de tabela de
+  decisao, secao 4.2.3.
+
+### Linha de base de configuracao segura por padrao (ESP-12)
+
+| Ajuste | Valor por padrao conferido | Motivo |
+| --- | --- | --- |
+| Cabecalhos da API (`src/cbs_aliquota_api/app.py`) | CSP `default-src 'none'; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff` e `Referrer-Policy: no-referrer` | resposta JSON sem superficie de pagina |
+| Padroes de rede (`src/cbs_aliquota_api/config.py`) | host padrao 127.0.0.1, porta 8000, limite de 120 requisicoes por minuto e corpo maximo de 262.144 bytes | local por padrao, exposicao e escolha explicita |
+| Cache | consulta com `Cache-Control: no-store` e regra publica com ETag conferidos em `tests/test_api.py` | valor calculado nao fica em cache compartilhado |

@@ -22,3 +22,22 @@ Criterio do catalogo inserido em 2026-12-22. Fonte: LGPD, Lei
    decisao e prova, e guardar o registro por no minimo cinco anos.
 4. Sem dado pessoal envolvido, o registro declara isso com a prova da
    avaliacao, em vez de silenciar o incidente.
+
+## Comando de incidente (ESP-10, 2026-12-25)
+
+Referencia: Google SRE Workbook, gestao de incidente com papeis nomeados.
+Cenario deste projeto: aliquota de CBS ou IBS errada publicada, API fora do ar ou segredo de webhook vazado.
+
+- **Comandante do incidente:** Manoel Victor Duarte, mantenedor. Decide
+  conter, reverter ou despublicar, e declara o fim do incidente. Se ele
+  estiver indisponivel, ninguem publica correcao em nome do projeto: o
+  estado seguro e conter e aguardar, nunca improvisar publicacao.
+- **Operacoes:** quem executa a contencao e a correcao, hoje o proprio
+  mantenedor com apoio da Poti. Registra cada acao com horario e HEAD.
+- **Comunicacao:** quem avisa quem reportou e, se houver dado de terceiro
+  envolvido, prepara a comunicacao devida. Hoje o mantenedor, pelo canal
+  do `SECURITY.md`, sem prometer prazo que nao possa cumprir.
+- **Documento vivo do estado:** uma unica nota do incidente com sintoma,
+  alcance, decisoes, horarios e HEAD afetado e corrigido, atualizada a
+  cada mudanca de estado ate o encerramento. Sem documento vivo, o
+  incidente nao esta sob comando.
