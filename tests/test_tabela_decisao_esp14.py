@@ -15,8 +15,11 @@ from cbs_aliquota_api.core.aliquota import Entrada, consultar
 
 def _entrada(regime: str, data: date) -> Entrada:
     return Entrada(
-        regime=regime, documento="nfe_55", operacao="padrao",
-        data_emissao=data, valor_base=Decimal("1000"),
+        regime=regime,
+        documento="nfe_55",
+        operacao="padrao",
+        data_emissao=data,
+        valor_base=Decimal("1000"),
     )
 
 

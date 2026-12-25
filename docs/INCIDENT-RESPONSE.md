@@ -25,19 +25,41 @@ Criterio do catalogo inserido em 2026-12-22. Fonte: LGPD, Lei
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referencia: Google SRE Workbook, gestao de incidente com papeis nomeados.
-Cenario deste projeto: aliquota de CBS ou IBS errada publicada, API fora do ar ou segredo de webhook vazado.
+Esta API responde qual CBS e qual IBS entram na nota pela data de
+emissão, com vigência e fonte da norma, cache com ETag e webhook de
+mudança de regra. O incidente típico é alíquota errada publicada: nota
+emitida com destaque errado em janeiro porque o sistema seguiu com a
+regra de dezembro. Também contam API fora do ar, cache servindo regra
+velha depois da troca e segredo de webhook vazado. Papéis nomeados na
+linha do Google SRE Workbook.
 
-- **Comandante do incidente:** Manoel Victor Duarte, mantenedor. Decide
-  conter, reverter ou despublicar, e declara o fim do incidente. Se ele
-  estiver indisponivel, ninguem publica correcao em nome do projeto: o
-  estado seguro e conter e aguardar, nunca improvisar publicacao.
-- **Operacoes:** quem executa a contencao e a correcao, hoje o proprio
-  mantenedor com apoio da Poti. Registra cada acao com horario e HEAD.
-- **Comunicacao:** quem avisa quem reportou e, se houver dado de terceiro
-  envolvido, prepara a comunicacao devida. Hoje o mantenedor, pelo canal
-  do `SECURITY.md`, sem prometer prazo que nao possa cumprir.
-- **Documento vivo do estado:** uma unica nota do incidente com sintoma,
-  alcance, decisoes, horarios e HEAD afetado e corrigido, atualizada a
-  cada mudanca de estado ate o encerramento. Sem documento vivo, o
-  incidente nao esta sob comando.
+O limiar de declaração é um caso dourado que não fecha. Venda de
+R$ 1.000,00, Lucro Presumido, NF-e modelo 55, regra geral, emitida em
+15/01/2027, precisa devolver CBS de 10,4% e IBS de 0,1%, com destaque
+obrigatório e fonte citada. Se devolver 0,9% de CBS, se a mesma venda em
+20/11/2026 deixar de refletir o ano de teste, se o ETag não mudar quando
+a regra muda ou se assinatura de webhook falhar em sequência, o
+incidente está declarado. Relato de vulnerabilidade entra pelo canal
+privado do GitHub; erro de alíquota com caso concreto e sem dado pessoal
+pode vir pela issue pública de modelo próprio.
+
+Comandante do incidente: Manoel Victor Duarte, que decide reverter a
+regra, suspender o webhook, trocar segredo ou declarar o fim.
+Operações: o mantenedor com apoio da Pôti, congelando a publicação de
+regra nova, revertendo o contêiner e os dados da regra para o estado
+íntegro anterior, limpando o cache para nenhum cliente seguir com ETag
+velho e rodando a suíte com o caso dourado antes de reabrir.
+Comunicação: o mantenedor, com resposta inicial em até sete dias no
+canal privado e aviso aos integradores dizendo a janela em que a
+resposta esteve errada, para que notas emitidas nela sejam conferidas
+com o contador, sem prometer correção fiscal por eles.
+
+Reversão só se declara com três leituras concordando: caso dourado de
+janeiro e caso de novembro corretos, ETag novo após a troca de regra e
+webhook de mudança entregue e assinado para quem assina. Auditoria do
+período continua sem dado pessoal, como o produto promete.
+
+Documento vivo do estado: nota única com regime, documento, operação e
+data do caso que falhou, resposta errada e certa, horários, HEAD e
+versão da regra, decisão do comandante, destino do cache e do webhook e
+as três leituras de prova, atualizada até o encerramento.
