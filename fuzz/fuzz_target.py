@@ -14,11 +14,11 @@ def exercitar(dados: object) -> None:
     try:
         consultar(entrada_de_dict(dados))
     except ErroDeEntrada:
-        pass
+        pass  # recusa prevista do contrato: entrada invalida nao pode virar outra excecao
     try:
         validar_url_webhook(dados)
     except ErroDeEntrada:
-        pass
+        pass  # idem para a URL de webhook: so ErroDeEntrada e aceitavel aqui
 
 
 def main() -> int:

@@ -151,3 +151,18 @@ superficie inexistente nomeada, nunca por improbabilidade.
 | Cabecalhos da API (`src/cbs_aliquota_api/app.py`) | CSP `default-src 'none'; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff` e `Referrer-Policy: no-referrer` | resposta JSON sem superficie de pagina |
 | Padroes de rede (`src/cbs_aliquota_api/config.py`) | host padrao 127.0.0.1, porta 8000, limite de 120 requisicoes por minuto e corpo maximo de 262.144 bytes | local por padrao, exposicao e escolha explicita |
 | Cache | consulta com `Cache-Control: no-store` e regra publica com ETag conferidos em `tests/test_api.py` | valor calculado nao fica em cache compartilhado |
+
+## ESP-15 a ESP-21 em 2026-12-27
+
+Passada das sete praticas na API que responde qual aliquota de CBS e
+IBS entra na nota. A demo nao exibe imagem de conteudo, logo srcset nao
+tem onde entrar (ESP-15 N/A). O titulo da demo formula a pergunta que a
+API responde (ESP-16). Os dois blocos de excecao do fuzz ganharam
+comentario de que so a recusa prevista do contrato e aceitavel, qualquer
+outra excecao continua reprovando (ESP-17). O .env.example foi completado
+com o caminho alternativo dos dados, o navegador de verificacao e a
+marca de CI (ESP-18). O workflow proprio de revisao de dependencias
+passou a reprovar severidade alta no pull request (ESP-19). O SLO
+registrou quando a issue horaria chama uma pessoa: aliquota divergente
+da tabela vigente (ESP-20). A resposta vem de tabela com fonte e
+vigencia, sem modelo (ESP-21 N/A).

@@ -36,3 +36,12 @@ entram no orçamento de disponibilidade: rodam na máquina de quem usa,
 e o compromisso delas é o contrato provado na suíte. O drill de
 rollback foi exercitado em 22/12/2026 com RTO medido e roda no CI a
 cada push; registro em `docs/DRILL-ROLLBACK.md`.
+
+## Quando chamar uma pessoa (2026-12-27)
+
+A issue do health-check horario so chama uma pessoa quando a demo esta
+fora do ar ou respondendo aliquota de CBS ou IBS diferente da tabela
+vigente, ha providencia imediata (republicar a demo anterior ou corrigir
+o dado com fonte) e quem emite nota pode destacar imposto errado. Falha
+unica de rede do proprio verificador, com a demo respondendo na
+conferencia manual, nao interrompe ninguem.
